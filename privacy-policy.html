@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy – PromptFix</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 15px;
+        line-height: 1.7;
+        color: #1e293b;
+        background: #f8fafc;
+      }
+      .wrapper {
+        max-width: 760px;
+        margin: 48px auto;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
+        padding: 48px 56px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #6366f1, #9333ea);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 900;
+        font-size: 18px;
+        font-family: "Arial Black", Arial, sans-serif;
+        flex-shrink: 0;
+      }
+      .brand-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e293b;
+      }
+      h1 {
+        font-size: 26px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 6px;
+      }
+      .effective {
+        font-size: 13px;
+        color: #94a3b8;
+        margin-bottom: 36px;
+      }
+      h2 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #6366f1;
+        margin: 32px 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #e0e7ff;
+      }
+      p {
+        margin-bottom: 12px;
+        color: #374151;
+      }
+      ul {
+        margin: 8px 0 12px 20px;
+        color: #374151;
+      }
+      ul li {
+        margin-bottom: 6px;
+      }
+      .highlight {
+        background: #f8faff;
+        border-left: 3px solid #6366f1;
+        padding: 12px 16px;
+        border-radius: 0 6px 6px 0;
+        margin: 12px 0;
+        font-size: 14px;
+        color: #4338ca;
+      }
+      a {
+        color: #6366f1;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .footer {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid #f1f5f9;
+        font-size: 13px;
+        color: #94a3b8;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="brand">
+        <div class="brand-icon">P</div>
+        <span class="brand-name">PromptFix</span>
+      </div>
+
+      <h1>Privacy Policy</h1>
+      <p class="effective">
+        Effective date: May 23, 2026 &nbsp;·&nbsp; Last updated: May 23, 2026
+      </p>
+
+      <p>
+        PromptFix ("we", "our", or "the extension") is a Chrome browser
+        extension that helps users improve and optimize their AI prompts. This
+        Privacy Policy explains what information is collected, how it is used,
+        and your rights as a user.
+      </p>
+
+      <!-- ── 1 ── -->
+      <h2>1. Information We Collect</h2>
+      <p>
+        PromptFix collects the minimum information needed to provide its
+        service:
+      </p>
+      <ul>
+        <li>
+          <strong>Prompt text you submit</strong> — When you click "Improve
+          Prompt", the text you have typed in the AI chat input is sent to our
+          backend service for analysis and optimization. This text is processed
+          in real time and is not stored on our servers after the response is
+          returned.
+        </li>
+        <li>
+          <strong>Usage history (local only)</strong> — Your past improved
+          prompts are saved locally in your browser using
+          <code>chrome.storage.local</code>. This data never leaves your device
+          unless you explicitly copy or share it.
+        </li>
+        <li>
+          <strong>Button position (local only)</strong> — The position of the
+          draggable prompt button is saved locally so it remembers where you
+          placed it.
+        </li>
+      </ul>
+      <p>
+        We do <strong>not</strong> collect your name, email address, account
+        credentials, browsing history, or any other personal information unless
+        you voluntarily submit it via our feedback or waitlist forms.
+      </p>
+
+      <!-- ── 2 ── -->
+      <h2>2. How Your Prompt Text Is Processed</h2>
+      <p>
+        When you click "Improve Prompt", your prompt text is sent via HTTPS to
+        our backend proxy service hosted on Cloudflare Workers
+        (<code>pia-proxy.promptfixco.workers.dev</code>). This is our own
+        private server — it does not store, log, or share your prompt data.
+      </p>
+
+      <div class="highlight">
+        <strong>Why we use our own proxy:</strong> The Chrome extension manifest
+        declares <code>host_permissions</code> for
+        <code>https://pia-proxy.promptfixco.workers.dev/*</code>. This is our
+        own Cloudflare Worker backend that acts as a secure relay. It receives
+        your prompt from the extension, forwards it to the Anthropic API (the
+        makers of Claude AI) to generate an improved version, and returns the
+        result directly back to your browser. This design keeps the Anthropic
+        API key hidden from the extension bundle and prevents direct exposure of
+        third-party credentials.
+      </div>
+
+      <p>
+        From our proxy, your prompt is forwarded to
+        <strong>Anthropic</strong> (<a
+          href="https://www.anthropic.com"
+          target="_blank"
+          rel="noopener"
+          >anthropic.com</a
+        >) for AI processing. Anthropic's own privacy policy governs how they
+        handle data sent to their API. You can review it at
+        <a
+          href="https://www.anthropic.com/privacy"
+          target="_blank"
+          rel="noopener"
+          >anthropic.com/privacy</a
+        >.
+      </p>
+      <p>
+        Our proxy does not retain prompt content after the API response is
+        delivered. No database stores your prompts on our side.
+      </p>
+
+      <!-- ── 3 ── -->
+      <h2>3. Permissions Used and Why</h2>
+      <ul>
+        <li>
+          <strong>storage</strong> — To save your prompt history, usage count,
+          and button position locally in your browser. All data stays on your
+          device.
+        </li>
+        <li>
+          <strong>clipboardWrite</strong> — To let you copy the improved prompt
+          to your clipboard with one click. This is only triggered when you
+          click the "Copy" button.
+        </li>
+        <li>
+          <strong>sidePanel</strong> — To support opening the extension in
+          Chrome's side panel for a wider view.
+        </li>
+        <li>
+          <strong
+            >Host permission
+            (<code>pia-proxy.promptfixco.workers.dev</code>)</strong
+          >
+          — To allow the extension to send your prompt text to our own secure
+          Cloudflare Worker proxy, which then forwards it to the Anthropic API.
+          This is the only network request the extension makes.
+        </li>
+      </ul>
+
+      <!-- ── 4 ── -->
+      <h2>4. Content Scripts</h2>
+      <p>
+        PromptFix injects a small UI button into the following websites to
+        detect your prompt input and offer the "Improve Prompt" action:
+      </p>
+      <ul>
+        <li>chat.openai.com / chatgpt.com</li>
+        <li>claude.ai</li>
+        <li>gemini.google.com</li>
+      </ul>
+      <p>
+        The content script only reads the text inside the chat input field when
+        you explicitly click "Improve Prompt". It does not monitor, record, or
+        transmit anything else on these pages.
+      </p>
+
+      <!-- ── 5 ── -->
+      <h2>5. Data Sharing</h2>
+      <p>
+        We do not sell, rent, or trade your data. Your prompt text is only
+        shared with:
+      </p>
+      <ul>
+        <li>
+          <strong>Anthropic</strong> — solely to generate an improved version of
+          your prompt, via our proxy relay.
+        </li>
+      </ul>
+      <p>
+        We do not share data with advertisers, analytics providers, or any other
+        third parties.
+      </p>
+
+      <!-- ── 6 ── -->
+      <h2>6. Data Retention</h2>
+      <ul>
+        <li>
+          <strong>Prompts sent to the API</strong> — Not retained by us after
+          the response is delivered. Anthropic may retain data per their own
+          policy.
+        </li>
+        <li>
+          <strong>Local history</strong> — Stored in your browser indefinitely
+          until you clear it via the History tab or uninstall the extension.
+        </li>
+        <li>
+          <strong>Usage count</strong> — Stored locally to track your free trial
+          usage. Uninstalling the extension removes this data.
+        </li>
+      </ul>
+
+      <!-- ── 7 ── -->
+      <h2>7. Children's Privacy</h2>
+      <p>
+        PromptFix is not directed at children under the age of 13. We do not
+        knowingly collect any personal information from children.
+      </p>
+
+      <!-- ── 8 ── -->
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy as the extension evolves. When we do,
+        we will update the "Last updated" date at the top of this page.
+        Continued use of the extension after changes constitutes acceptance of
+        the updated policy.
+      </p>
+
+      <!-- ── 9 ── -->
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have any questions about this Privacy Policy or how your data is
+        handled, please contact us at:
+      </p>
+      <p>
+        <strong>Email:</strong>
+        <a href="mailto:promptfixco@gmail.com">promptfixco@gmail.com</a>
+      </p>
+
+      <div class="footer">
+        &copy; 2026 PromptFix &nbsp;·&nbsp;
+        <a href="mailto:promptfixco@gmail.com">promptfixco@gmail.com</a>
+      </div>
+    </div>
+  </body>
+</html>
